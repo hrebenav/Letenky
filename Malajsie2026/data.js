@@ -13,19 +13,20 @@ const BLOCKS={
 const M={
   kl:gm('Regalia Residence, 2 Jalan Anjung Putra, Kuala Lumpur'),
   lav:gm('Lavigo Resort, Pantai Cenang, Langkawi'),
+  thai:gm('Villa Thai, Jalan Bohor Tempoyak, Pantai Cenang, Langkawi'),
   beacon:gm('Beacon Executive Suites, 142 Jalan Sungai Pinang, George Town, Penang')
 };
 const DAYS=[
  {d:'2026-12-25',b:'way',t:'Odlet z Prahy',s:'10:30, přes Istanbul',li:['Pegasus z Prahy v 10:30, přestup na letišti Istanbul Sabiha Gökçen','Na letišti být kolem 8:00','Rohlíky a pití do letadla'],a:[['Letiště Praha',gm('Václav Havel Airport Prague Terminal 1')]]},
- {d:'2026-12-26',b:'kl',t:'Přílet do Kuala Lumpur',s:'přílet kolem 8:45',li:['Po příletu pasová kontrola, k ní je potřeba vyplněná karta MDAC','Cesta do centra, oběd a potom check-in','Odpoledne bazén a aklimatizace, posun je +7 hodin'],n:'NaiBnB v Regalia Residence',a:[['Navigovat na ubytování',M.kl]]},
+ {d:'2026-12-26',b:'kl',t:'Přílet do Kuala Lumpur',s:'přílet 8:45',li:['Po příletu pasová kontrola, k ní je potřeba vyplněná karta MDAC','Cesta do centra, oběd a potom check-in','Odpoledne bazén a aklimatizace, posun je +7 hodin'],n:'NaiBnB v Regalia Residence',a:[['Navigovat na ubytování',M.kl]]},
  {d:'2026-12-27',b:'kl',t:'Celý den v Kuala Lumpur',s:'volný program',li:['Ráno Batu Caves, než bude horko','Večer věže Petronas, nebo výlet za světluškami do Kuala Selangor'],n:'NaiBnB v Regalia Residence',tips:'kl'},
- {d:'2026-12-28',b:'kl',t:'Večer přelet na Langkawi',s:'odlet 20:05',li:['Dopoledne a odpoledne ještě v Kuala Lumpur, domluvit úschovu batohů po check-outu','Z centra vyrazit kolem 16:30, letiště je asi hodinu daleko','Odlet 20:05, přílet kolem 21:10'],w:'Lavigo má podle rezervačních webů check-in jen do 22:00. Napište jim předem, že dorazíte kolem 22:00.',n:'Lavigo Resort, Langkawi',a:[['Navigovat na Lavigo',M.lav]]},
+ {d:'2026-12-28',b:'kl',t:'Večer přelet na Langkawi',s:'odlet 20:05',li:['Dopoledne a odpoledne ještě v Kuala Lumpur, domluvit úschovu batohů po check-outu','Z centra vyrazit kolem 16:30, letiště je asi hodinu daleko','Odlet 20:05, přílet 21:10'],w:'Lavigo má podle rezervačních webů check-in jen do 22:00. Napište jim předem, že dorazíte kolem 22:00.',n:'Lavigo Resort, Langkawi',a:[['Navigovat na Lavigo',M.lav]]},
  {d:'2026-12-29',b:'lgk',t:'Langkawi',s:'volný program',li:['Pláž Pantai Cenang, bazén, půjčení skútrů','V resortu je samoobslužná prádelna'],n:'Lavigo Resort',tips:'lgk'},
  {d:'2026-12-30',b:'lgk',t:'Langkawi',s:'volný program',li:['Dobrý den na lanovku a Sky Bridge, pokud bude jasno'],n:'Lavigo Resort',tips:'lgk'},
- {d:'2026-12-31',b:'lgk',t:'Stěhování a Silvestr',s:'druhé ubytování',li:['Check-out z Laviga do 12:00, přesun do druhého ubytování, k pláži je to asi 13 minut pěšky','Večer oslava na pláži Pantai Cenang'],n:'druhé ubytování na Langkawi, nejspíš Vila Thai',tips:'lgk'},
- {d:'2027-01-01',b:'lgk',t:'Nový rok na Langkawi',s:'volný program',li:['Dospat Silvestr, pláž, masáž'],n:'druhé ubytování na Langkawi',tips:'lgk'},
- {d:'2027-01-02',b:'lgk',t:'Večer přelet do Penangu',s:'odlet 17:45',li:['Dopoledne ještě u moře','Na letišti být kolem 16:00','Odlet 17:45, let trvá asi 40 minut','Večer jídlo ve stáncích v George Townu'],n:'George Town, Penang',a:[['Letiště Langkawi',gm('Langkawi International Airport')]]},
- {d:'2027-01-03',b:'pen',t:'George Town a okolí',s:'jediný celý den v Penangu',li:['Dopoledne staré město a street art','Odpoledne Penang Hill nebo chrám Kek Lok Si','Večer bazén a jídlo na Gurney Drive'],n:'George Town, Penang',tips:'pen'},
+ {d:'2026-12-31',b:'lgk',t:'Stěhování a Silvestr',s:'přesun do Vila Thai',li:['Check-out z Laviga do 12:00, přesun do Vila Thai, k pláži je to asi 13 minut pěšky','Večer oslava na pláži Pantai Cenang'],n:'Vila Thai, Langkawi',a:[['Navigovat na Vila Thai',M.thai]],tips:'lgk'},
+ {d:'2027-01-01',b:'lgk',t:'Nový rok na Langkawi',s:'volný program',li:['Dospat Silvestr, pláž, masáž'],n:'Vila Thai, Langkawi',tips:'lgk'},
+ {d:'2027-01-02',b:'lgk',t:'Večer přelet do Penangu',s:'odlet 17:45',li:['Dopoledne ještě u moře','Na letišti být kolem 16:00','Odlet 17:45, let trvá asi 40 minut','Večer jídlo ve stáncích v George Townu'],n:'Beacon Executive Suites, George Town',a:[['Navigovat na Beacon',M.beacon],['Letiště Langkawi',gm('Langkawi International Airport')]]},
+ {d:'2027-01-03',b:'pen',t:'George Town a okolí',s:'jediný celý den v Penangu',li:['Dopoledne staré město a street art','Odpoledne Penang Hill nebo chrám Kek Lok Si','Večer bazén a jídlo na Gurney Drive'],n:'Beacon Executive Suites, George Town',tips:'pen'},
  {d:'2027-01-04',b:'open',t:'Z Penangu na jih',s:'nápad: Cameron Highlands',li:['Autobus do Cameron Highlands jede zhruba 3 až 5 hodin a stojí asi 32–50 MYR','Spojů je jen pár denně, lístky koupit předem'],n:'zatím nic',tips:'road'},
  {d:'2027-01-05',b:'open',t:'Cameron Highlands',s:'nápad',li:['Čajové plantáže a kratší procházky','V horách je chladněji, hodí se mikina a nepromokavá bunda'],n:'zatím nic',tips:'road'},
  {d:'2027-01-06',b:'open',t:'Skupina se rozděluje',s:'nápad: Ipoh, Singapur, moře',li:['Část výpravy chce do Singapuru','Kdo do Singapuru nechce, může přes Ipoh do Kuala Lumpur nebo zpátky k moři'],n:'zatím nic',tips:'sin'},
@@ -34,7 +35,7 @@ const DAYS=[
  {d:'2027-01-09',b:'home',t:'Domů přes Dauhá',s:'odlet 2:00, Praha 12:55',li:['Kuala Lumpur 2:00, Dauhá 4:45','Přestup skoro 4 hodiny','Dauhá 8:40, Praha 12:55'],a:[]}
 ];
 const FLIGHTS=[
- {d:'pá 25. 12.',f:['10:30','Praha'],to:['8:45','Kuala Lumpur, so 26. 12.'],n:'Pegasus, přestup Istanbul Sabiha Gökçen. Časy jsou z chatu a společného plánu, porovnejte je s letenkou. V ceně je i odbavené zavazadlo.'},
+ {d:'pá 25. 12.',f:['10:30','Praha'],to:['8:45','Kuala Lumpur, so 26. 12.'],n:'Pegasus, přestup Istanbul Sabiha Gökçen. V ceně je i odbavené zavazadlo.'},
  {d:'po 28. 12.',f:['20:05','Kuala Lumpur'],to:['21:10','Langkawi'],n:'Podle času jde nejspíš o AirAsia AK6326, a tedy terminál 2. Ověřte na letence. Jen příruční zavazadlo.'},
  {d:'so 2. 1.',f:['17:45','Langkawi'],to:['18:25','Penang'],n:'Čas příletu je odhad podle délky letu. Jen příruční zavazadlo.'},
  {d:'so 9. 1.',f:['2:00','Kuala Lumpur, T1'],to:['4:45','Dauhá'],n:'Qatar Airways QR849. Odbavené zavazadlo 25 kg v ceně.'},
@@ -43,11 +44,11 @@ const FLIGHTS=[
 const STAYS=[
  {n:'NaiBnB in Regalia Residence',w:'26.–28. 12., 2 noci',ok:'Zarezervováno',p:'Kuala Lumpur. Dvě ložnice, dva bazény. Metro PWTC je asi 7 minut pěšky.',pr:'867 Kč na osobu',a:[['Navigovat',M.kl],['Booking','https://www.booking.com/Share-aaSx50']]},
  {n:'Lavigo Resort',w:'28.–31. 12., 3 noci',ok:'Zarezervováno',p:'Langkawi, Pantai Cenang. Bazén, každý pár má svou ložnici, prádelna. Check-in 15:00–22:00, check-out do 12:00.',pr:'1 330 Kč na osobu',a:[['Navigovat',M.lav],['Booking','https://www.booking.com/Share-nAktd5']]},
- {n:'Druhé ubytování na Langkawi',w:'31. 12. – 2. 1., 2 noci',ask:'Ověřit, které to je',p:'Podle chatu nejspíš Vila Thai: tři pokoje, pláž asi 13 minut pěšky.',pr:'asi 400 Kč na osobu',a:[['Mapa Vila Thai',gm('Villa Thai, Jalan Bohor Tempoyak, Pantai Cenang, Langkawi')],['Booking','https://www.booking.com/Share-FeIlWV']]},
- {n:'Apartmán v George Townu',w:'2.–4. 1., 2 noci',ask:'Ověřit, který to je',p:'V chatu se hlasovalo mezi Beacon Executive Suites s bazénem na střeše (check-in do 23:00) a levnějším apartmánem 1,6 km od centra.',pr:'Beacon 616 Kč, druhý asi 420 Kč na osobu',a:[['Mapa Beacon',M.beacon],['Beacon','https://www.booking.com/Share-LEwlF1'],['Druhý','https://www.booking.com/Share-b0JgKT']]},
+ {n:'Vila Thai',w:'31. 12. – 2. 1., 2 noci',ok:'Zarezervováno',p:'Langkawi, Pantai Cenang. Tři pokoje, pláž asi 13 minut pěšky.',pr:'asi 400 Kč na osobu',a:[['Navigovat',M.thai],['Booking','https://www.booking.com/Share-FeIlWV']]},
+ {n:'Beacon Executive Suites',w:'2.–4. 1., 2 noci',ok:'Zarezervováno',p:'Penang, George Town, 1,7 km od centra. Dvě ložnice a rozkládací gauč, bazén na střeše. Check-in do 23:00.',pr:'616 Kč na osobu',a:[['Navigovat',M.beacon],['Booking','https://www.booking.com/Share-LEwlF1']]},
  {n:'Poslední čtyři noci',w:'4.–8. 1.',ask:'Není zarezervováno',p:'Záleží na trase z Penangu na jih a na tom, kdo jede do Singapuru.',pr:'',a:[]}
 ];
-const COSTS=[['Praha – Kuala Lumpur a zpět','24 395 Kč'],['Kuala Lumpur – Langkawi','asi 1 650 Kč'],['Langkawi – Penang','asi 38 €'],['Ubytování 26. 12. – 2. 1.','asi 2 600 Kč'],['Penang, 2 noci','420–616 Kč']];
+const COSTS=[['Praha – Kuala Lumpur a zpět','24 395 Kč'],['Kuala Lumpur – Langkawi','asi 1 650 Kč'],['Langkawi – Penang','asi 38 €'],['Ubytování 26. 12. – 2. 1.','asi 2 600 Kč'],['Penang, 2 noci','616 Kč']];
 const PL={kl:['Kuala Lumpur','var(--kl)'],lgk:['Langkawi','var(--lgk)'],pen:['Penang','var(--pen)'],road:['Cestou na jih','var(--open)'],sin:['Singapur','var(--kl)']};
 const TIPS=[
  {id:'batu',b:'kl',t:'Batu Caves',p:'Hinduistický chrám v jeskyni nad 272 barevnými schody. Hlavní jeskyně je zdarma. Zakrytá ramena a kolena, pozor na opice. Jede tam vlak KTM Komuter.',q:'Batu Caves'},
@@ -73,7 +74,7 @@ const TIPS=[
 const TODO=[
  {t:'Hned',i:[
   {id:'mdac',u:1,t:'Vyplnit kartu MDAC',p:'Povinná a zdarma, každý sám za sebe. Jde to nejdřív tři dny před příletem, tedy od 23. 12.',a:['Oficiální formulář','https://imigresen-online.imi.gov.my/mdac/main']},
-  {id:'lav',t:'Napsat do Laviga o pozdním příjezdu',p:'Check-in končí ve 22:00, letadlo přistává kolem 21:10.'},
+  {id:'lav',t:'Napsat do Laviga o pozdním příjezdu',p:'Check-in končí ve 22:00, letadlo přistává ve 21:10.'},
   {id:'pas',t:'Zkontrolovat pas',p:'Platnost aspoň 6 měsíců. Vízum Češi do 90 dnů nepotřebují.',a:['Informace MZV','https://mzv.gov.cz/jnp/cz/encyklopedie_statu/asie/malajsie/cestovani/visa.html']},
   {id:'poj',t:'Cestovní pojištění',p:'Zkontrolovat, že kryje i jízdu na skútru.'},
   {id:'idp',t:'Mezinárodní řidičák na skútr',p:'Vydá ho obecní úřad obce s rozšířenou působností, před Vánoci mají otevřeno naposledy 23. 12. Zeptejte se, který typ platí v Malajsii a jestli vaše skupina stačí na skútr 125 ccm.'},
