@@ -1,5 +1,5 @@
 // Nejdřív síť (ať je vidět poslední verze), bez signálu uložená kopie.
-const C='malajsie2026-v1';
+const C='malajsie2026-v2';
 const F=['./','style.css','data.js','app.js','manifest.webmanifest','icon-192.png','singapur-stromy.jpg','singapur-marina.jpg',
  ...['bricolage-grotesque','instrument-sans'].flatMap(f=>['latin','latin-ext'].map(s=>`fonts/${f}-${s}-wght-normal.woff2`))];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));

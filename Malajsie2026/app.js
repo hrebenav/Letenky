@@ -35,7 +35,7 @@ function days(){
 let place='kl';
 function tips(){
   $('#places').innerHTML=Object.entries(PL).map(([k,v])=>`<button data-place="${k}" aria-pressed="${k===place}">${v[0]}</button>`).join('');
-  const fit={kl:['kl'],lgk:['lgk'],pen:['pen','lgk'],road:['open'],sin:['open']}[place];
+  const fit={kl:['kl'],lgk:['lgk'],pen:['pen','lgk'],road:['open'],sin:['sin']}[place];
   const opts=DAYS.filter(x=>fit.includes(x.b)&&(place!=='pen'||x.d>='2027-01-02'));
   $('#tips').innerHTML=TIPS.filter(t=>t.b===place).map(t=>`<article class="card" style="--c:${PL[t.b][1]}">${t.img?`<img src="${t.img}" alt="${t.alt}" loading="lazy" width="960" height="540">`:''}<h3>${t.t}</h3><p>${t.p}</p><div class="acts"><a class="btn" href="${gm(t.q)}" target="_blank" rel="noopener">Mapa</a><select data-tip="${t.id}" aria-label="Přidat ${t.t} ke dni"><option value="">Přidat ke dni</option>${opts.map(x=>`<option value="${x.d}"${added[t.id]===x.d?' selected':''}>${nice(x.d)}</option>`).join('')}</select></div></article>`).join('');
 }
@@ -51,13 +51,13 @@ $('#facts').innerHTML=FACTS.map(f=>`<div class="card"><h3>${f.t}</h3><ul>${f.l.m
 
 // Mapa
 const K=360/5.8,P=(x,y)=>[(x-98.9)*K,(7.1-y)*K].map(v=>+v.toFixed(1));
-const pt={kl:P(101.69,3.14),lgk:P(99.78,6.35),pen:P(100.3,5.4),cam:P(101.38,4.47),ipoh:P(101.08,4.6),sin:P(103.83,1.35)};
+const pt={kl:P(101.69,3.14),lgk:P(99.78,6.35),pen:P(100.3,5.4),cam:P(101.38,4.47),ipoh:P(101.08,4.6),sin:P(103.83,1.35),mel:P(102.25,2.19)};
 const arc=(a,b,k)=>`M${a}Q${(a[0]+b[0])/2+k} ${(a[1]+b[1])/2} ${b}`;
 const pin=(p,c,n,s,go,dx,an,up=0)=>`<a href="#${go}" aria-label="${n}, ${s}"><rect x="${p[0]-22}" y="${p[1]-22}" width="44" height="44" fill="transparent"/><circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${c}" stroke="var(--card)" stroke-width="2.5"/><text x="${p[0]+dx}" y="${p[1]+1-up}" text-anchor="${an}">${n}</text><text class="sm" x="${p[0]+dx}" y="${p[1]+15-up}" text-anchor="${an}">${s}</text></a>`;
 $('#map').innerHTML=`<path d="${SHAPES.Indonesia}${SHAPES.Thailand}" fill="var(--land2)"/><path d="${SHAPES.Malaysia}${SHAPES.Singapore}" fill="var(--land)"/>
 <text class="sm" x="292" y="20" text-anchor="middle">Jihočínské moře</text><text class="sm" x="52" y="262" text-anchor="middle">Sumatra</text>
-<g fill="none" stroke-width="3" stroke-linecap="round"><path d="${arc(pt.kl,pt.lgk,-46)}" stroke="var(--lgk)"/><path d="${arc(pt.lgk,pt.pen,-14)}" stroke="var(--lgk)"/><path d="M${pt.pen}L${pt.cam}L${pt.kl}" stroke="var(--open)" stroke-dasharray="1 7"/><path d="M${pt.kl}L${pt.sin}" stroke="var(--open)" stroke-dasharray="1 7"/></g>
-${pin(pt.lgk,'var(--lgk)','Langkawi','28. 12. – 2. 1.','b-lgk',-1,'middle').replace(/(<text[^>]*y=")([\d.]+)/g,(m,a,y)=>a+(+y-31))}${pin(pt.pen,'var(--pen)','Penang','2.–4. 1.','b-pen',12,'start',12)}${pin(pt.cam,'var(--open)','Cameron Highlands','nápad','b-open',12,'start')}${pin(pt.kl,'var(--kl)','Kuala Lumpur','26.–28. 12.','b-kl',12,'start',10)}${pin(pt.sin,'var(--open)','Singapur','část skupiny','2027-01-06',-10,'end')}`;
+<g fill="none" stroke-width="3" stroke-linecap="round"><path d="${arc(pt.kl,pt.lgk,-72)}" stroke="var(--lgk)"/><path d="${arc(pt.lgk,pt.pen,-14)}" stroke="var(--lgk)"/><path d="M${pt.pen}L${pt.ipoh}L${pt.cam}L${pt.kl}" stroke="var(--open)" stroke-dasharray="1 7"/><path d="M${pt.kl}L${pt.mel}" stroke="var(--kl)" stroke-dasharray="1 7"/><path d="${arc(pt.kl,pt.sin,34)}" stroke="var(--open)" stroke-dasharray="1 7"/></g>
+${pin(pt.lgk,'var(--lgk)','Langkawi','28. 12. – 2. 1.','b-lgk',-1,'middle').replace(/(<text[^>]*y=")([\d.]+)/g,(m,a,y)=>a+(+y-31))}${pin(pt.pen,'var(--pen)','Penang','2.–4. 1.','b-pen',12,'start',12)}${pin(pt.cam,'var(--open)','Cameron Highlands','4.–5. 1.','b-open',12,'start')}${pin(pt.ipoh,'var(--open)','Ipoh','','2027-01-04',-12,'end',-3)}${pin(pt.mel,'var(--kl)','Melaka','27. 12.','2026-12-27',-12,'end')}${pin(pt.kl,'var(--kl)','Kuala Lumpur','26.–28. 12.','b-kl',12,'start',10)}${pin(pt.sin,'var(--open)','Singapur','6.–8. 1.','b-sin',-10,'end')}`;
 
 function route(){
   const h=location.hash.slice(1),views=['plan','spani','tipy','zaridit','info'],v=views.includes(h)?h:'plan';

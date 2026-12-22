@@ -7,7 +7,8 @@ const BLOCKS={
   kl:{t:'Kuala Lumpur',w:'26.–28. 12.',c:'var(--kl)'},
   lgk:{t:'Langkawi',w:'28. 12. – 2. 1.',c:'var(--lgk)'},
   pen:{t:'Penang',w:'2.–4. 1.',c:'var(--pen)'},
-  open:{t:'Na jih',w:'4.–8. 1., není zarezervováno',c:'var(--open)'},
+  open:{t:'Cameron Highlands',w:'4.–6. 1.',c:'var(--open)'},
+  sin:{t:'Singapur',w:'6.–8. 1.',c:'var(--kl)'},
   home:{t:'Cesta domů',c:'var(--kl)'}
 };
 const M={
@@ -19,7 +20,7 @@ const M={
 const DAYS=[
  {d:'2026-12-25',b:'way',t:'Odlet z Prahy',s:'10:30, přes Istanbul',li:['Pegasus z Prahy v 10:30, přestup na letišti Istanbul Sabiha Gökçen','Na letišti být kolem 8:00','Rohlíky a pití do letadla'],a:[['Letiště Praha',gm('Václav Havel Airport Prague Terminal 1')]]},
  {d:'2026-12-26',b:'kl',t:'Přílet do Kuala Lumpur',s:'přílet 8:45',li:['Po příletu pasová kontrola, k ní je potřeba vyplněná karta MDAC','Cesta do centra, oběd a potom check-in','Odpoledne bazén a aklimatizace, posun je +7 hodin'],n:'NaiBnB v Regalia Residence',a:[['Navigovat na ubytování',M.kl]]},
- {d:'2026-12-27',b:'kl',t:'Celý den v Kuala Lumpur',s:'volný program',li:['Ráno Batu Caves, než bude horko','Večer věže Petronas, nebo výlet za světluškami do Kuala Selangor'],n:'NaiBnB v Regalia Residence',tips:'kl'},
+ {d:'2026-12-27',b:'kl',t:'Melaka a mešita Putra',s:'celodenní výlet z Kuala Lumpur',li:['Mešita Putra v Putrajayi, růžová mešita u jezera, leží po cestě na jih','Dál do Melaky, z Kuala Lumpur je to asi 2 hodiny','Do mešity zakrytá ramena a kolena, ženy i vlasy. Kolem poledne a odpoledne bývají pro návštěvníky přestávky na modlitbu'],n:'NaiBnB v Regalia Residence',a:[['Mešita Putra',gm('Putra Mosque Putrajaya')],['Melaka',gm('Jonker Street Melaka')]],tips:'kl'},
  {d:'2026-12-28',b:'kl',t:'Večer přelet na Langkawi',s:'odlet 20:05',li:['Dopoledne a odpoledne ještě v Kuala Lumpur, domluvit úschovu batohů po check-outu','Z centra vyrazit kolem 16:30, letiště je asi hodinu daleko','Odlet 20:05, přílet 21:10'],w:'Lavigo má podle rezervačních webů check-in jen do 22:00. Napište jim předem, že dorazíte kolem 22:00.',n:'Lavigo Resort, Langkawi',a:[['Navigovat na Lavigo',M.lav]]},
  {d:'2026-12-29',b:'lgk',t:'Langkawi',s:'volný program',li:['Pláž Pantai Cenang, bazén, půjčení skútrů','V resortu je samoobslužná prádelna'],n:'Lavigo Resort',tips:'lgk'},
  {d:'2026-12-30',b:'lgk',t:'Langkawi',s:'volný program',li:['Dobrý den na lanovku a Sky Bridge, pokud bude jasno'],n:'Lavigo Resort',tips:'lgk'},
@@ -27,11 +28,11 @@ const DAYS=[
  {d:'2027-01-01',b:'lgk',t:'Nový rok na Langkawi',s:'volný program',li:['Dospat Silvestr, pláž, masáž'],n:'Vila Thai, Langkawi',tips:'lgk'},
  {d:'2027-01-02',b:'lgk',t:'Večer přelet do Penangu',s:'odlet 17:45',li:['Dopoledne ještě u moře','Na letišti být kolem 16:00','Odlet 17:45, let trvá asi 40 minut','Večer jídlo ve stáncích v George Townu'],n:'Beacon Executive Suites, George Town',a:[['Navigovat na Beacon',M.beacon],['Letiště Langkawi',gm('Langkawi International Airport')]]},
  {d:'2027-01-03',b:'pen',t:'George Town a okolí',s:'jediný celý den v Penangu',li:['Dopoledne staré město a street art','Odpoledne Penang Hill nebo chrám Kek Lok Si','Večer bazén a jídlo na Gurney Drive'],n:'Beacon Executive Suites, George Town',tips:'pen'},
- {d:'2027-01-04',b:'open',t:'Z Penangu na jih',s:'nápad: Cameron Highlands',li:['Autobus do Cameron Highlands jede zhruba 3 až 5 hodin a stojí asi 32–50 MYR','Spojů je jen pár denně, lístky koupit předem'],n:'zatím nic',tips:'road'},
- {d:'2027-01-05',b:'open',t:'Cameron Highlands',s:'nápad',li:['Čajové plantáže a kratší procházky','V horách je chladněji, hodí se mikina a nepromokavá bunda'],n:'zatím nic',tips:'road'},
- {d:'2027-01-06',b:'open',t:'Skupina se rozděluje',s:'nápad: Ipoh, Singapur, moře',li:['Část výpravy chce do Singapuru','Kdo do Singapuru nechce, může přes Ipoh do Kuala Lumpur nebo zpátky k moři'],n:'zatím nic',tips:'sin'},
- {d:'2027-01-07',b:'open',t:'Singapur, nebo moře',s:'nápad',li:['Na moře v lednu spíš západní pobřeží. Na východě (Tioman, Perhentian, Kapas) je monzun a řada resortů má zavřeno'],n:'zatím nic',tips:'sin'},
- {d:'2027-01-08',b:'open',t:'Všichni zpátky do Kuala Lumpur',s:'na letišti ve 23:00',li:['Poslední nákupy a večeře','Sraz nejpozději ve 23:00 na letišti KLIA, terminál 1'],w:'Letí se už v noci z pátku na sobotu, ve 2:00. Na páteční noc hotel nepotřebujete.',a:[['KLIA, terminál 1',gm('KLIA Terminal 1')]]},
+ {d:'2027-01-04',b:'open',t:'Přes Ipoh do hor',s:'Penang, Ipoh, Cameron Highlands',li:['Z Penangu do Ipohu 2–3 hodiny','Zastávka v Ipohu: staré město, bílá káva, oběd','Odpoledne do Cameron Highlands, asi 2 hodiny, a tam přespat'],n:'Cameron Highlands, zatím nezarezervováno',a:[['Ipoh',gm('Concubine Lane Ipoh')],['Tanah Rata',gm('Tanah Rata Cameron Highlands')]],tips:'road'},
+ {d:'2027-01-05',b:'open',t:'Hory a zpátky do Kuala Lumpur',s:'odpoledne přejezd',li:['Ráno čajové plantáže. Je tu chladněji, hodí se mikina','Potom do Kuala Lumpur, autobus jede asi 4,5 hodiny'],n:'Kuala Lumpur, zatím nezarezervováno',tips:'road'},
+ {d:'2027-01-06',b:'sin',t:'Přelet do Singapuru',s:'let zatím nekoupený',li:['Před cestou vyplnit SG Arrival Card','Večer světelná show v Gardens by the Bay','Kdo do Singapuru neletí, má do 8. 1. večer volno, třeba na moře. V lednu spíš na západním pobřeží, na východě je monzun'],n:'Singapur, zatím nezarezervováno',tips:'sin'},
+ {d:'2027-01-07',b:'sin',t:'Singapur',s:'celý den',li:['Marina Bay, čtvrti Chinatown a Little India','Jídlo v hawker centrech, je nejlevnější'],n:'Singapur, zatím nezarezervováno',tips:'sin'},
+ {d:'2027-01-08',b:'sin',t:'Ze Singapuru do Kuala Lumpur',s:'na letišti ve 23:00',li:['Pro návrat do Malajsie vyplnit novou kartu MDAC','Přilétejte nejpozději kolem 20:00, ať máte rezervu na zpoždění','Qatar odlétá z terminálu 1. Pokud přiletíte na terminál 2, přejíždí se mezi nimi vlakem','Sraz všech nejpozději ve 23:00 na terminálu 1'],w:'Domů letíte už v noci z pátku na sobotu, ve 2:00. Na páteční noc hotel nepotřebujete.',a:[['KLIA, terminál 1',gm('KLIA Terminal 1')]]},
  {d:'2027-01-09',b:'home',t:'Domů přes Dauhá',s:'odlet 2:00, Praha 12:55',li:['Kuala Lumpur 2:00, Dauhá 4:45','Přestup skoro 4 hodiny','Dauhá 8:40, Praha 12:55'],a:[]}
 ];
 const FLIGHTS=[
@@ -46,11 +47,16 @@ const STAYS=[
  {n:'Lavigo Resort',w:'28.–31. 12., 3 noci',ok:'Zarezervováno',p:'Langkawi, Pantai Cenang. Bazén, každý pár má svou ložnici, prádelna. Check-in 15:00–22:00, check-out do 12:00.',pr:'1 330 Kč na osobu',a:[['Navigovat',M.lav],['Booking','https://www.booking.com/Share-nAktd5']]},
  {n:'Vila Thai',w:'31. 12. – 2. 1., 2 noci',ok:'Zarezervováno',p:'Langkawi, Pantai Cenang. Tři pokoje, pláž asi 13 minut pěšky.',pr:'asi 400 Kč na osobu',a:[['Navigovat',M.thai],['Booking','https://www.booking.com/Share-FeIlWV']]},
  {n:'Beacon Executive Suites',w:'2.–4. 1., 2 noci',ok:'Zarezervováno',p:'Penang, George Town, 1,7 km od centra. Dvě ložnice a rozkládací gauč, bazén na střeše. Check-in do 23:00.',pr:'616 Kč na osobu',a:[['Navigovat',M.beacon],['Booking','https://www.booking.com/Share-LEwlF1']]},
- {n:'Poslední čtyři noci',w:'4.–8. 1.',ask:'Není zarezervováno',p:'Záleží na trase z Penangu na jih a na tom, kdo jede do Singapuru.',pr:'',a:[]}
+ {n:'Cameron Highlands',w:'4.–5. 1., 1 noc',ask:'Není zarezervováno',p:'Nejpraktičtější je městečko Tanah Rata, odkud jezdí autobusy.',pr:'',a:[]},
+ {n:'Kuala Lumpur',w:'5.–6. 1., 1 noc',ask:'Není zarezervováno',p:'Hodí se místo blízko KL Sentral, odkud jezdí vlak na letiště.',pr:'',a:[]},
+ {n:'Singapur',w:'6.–8. 1., 2 noci',ask:'Není zarezervováno',p:'Jen pro ty, kdo letí. Singapur je výrazně dražší než Malajsie.',pr:'',a:[]}
 ];
 const COSTS=[['Praha – Kuala Lumpur a zpět','24 395 Kč'],['Kuala Lumpur – Langkawi','asi 1 650 Kč'],['Langkawi – Penang','asi 38 €'],['Ubytování 26. 12. – 2. 1.','asi 2 600 Kč'],['Penang, 2 noci','616 Kč']];
 const PL={kl:['Kuala Lumpur','var(--kl)'],lgk:['Langkawi','var(--lgk)'],pen:['Penang','var(--pen)'],road:['Cestou na jih','var(--open)'],sin:['Singapur','var(--kl)']};
 const TIPS=[
+ {id:'putra',b:'kl',t:'Mešita Putra',p:'Růžová mešita na břehu jezera v Putrajayi, asi 40 minut od centra. Návštěvníkům půjčují pláště.',q:'Putra Mosque Putrajaya'},
+ {id:'melaka',b:'kl',t:'Melaka',p:'Staré přístavní město na seznamu UNESCO: červené náměstí, Jonker Street a čínsko-malajská kuchyně.',q:'Jonker Street Melaka'},
+ {id:'chang',b:'kl',t:'Bary na Changkat Bukit Bintang',p:'Ulice s bary a restauracemi, pár minut od Jalan Alor. Alkohol je v Malajsii mimo Langkawi drahý.',q:'Changkat Bukit Bintang'},
  {id:'batu',b:'kl',t:'Batu Caves',p:'Hinduistický chrám v jeskyni nad 272 barevnými schody. Hlavní jeskyně je zdarma. Zakrytá ramena a kolena, pozor na opice. Jede tam vlak KTM Komuter.',q:'Batu Caves'},
  {id:'fire',b:'kl',t:'Světlušky v Kuala Selangor',p:'Večerní plavba mezi stromy obsypanými světluškami. Je to asi hodinu a půl od města, nejsnáz s objednaným výletem nebo autem.',q:'Kampung Kuantan Fireflies Park'},
  {id:'klcc',b:'kl',t:'Petronas a park KLCC',p:'Věže jsou nejhezčí po setmění z parku pod nimi, kde večer svítí fontány.',q:'KLCC Park'},
@@ -59,7 +65,7 @@ const TIPS=[
  {id:'mang',b:'lgk',t:'Mangrovy v Kilim Geoparku',p:'Projížďka lodí mezi vápencovými skalami a mangrovy, s orly a opicemi. Půl dne.',q:'Kilim Karst Geoforest Park'},
  {id:'seven',b:'lgk',t:'Vodopád Seven Wells',p:'Přírodní bazénky nad vodopádem, kousek od lanovky. Nahoru vede hodně schodů.',q:'Seven Wells Waterfall Langkawi'},
  {id:'rhu',b:'lgk',t:'Pláž Tanjung Rhu',p:'Klidnější pláž na severu ostrova, hezký cíl na skútru.',q:'Tanjung Rhu Beach Langkawi'},
- {id:'yoga',b:'lgk',t:'Jóga a masáž',p:'Máte je v plánu od začátku. Masážních salonů je podél Pantai Cenang spousta.',q:'massage Pantai Cenang Langkawi'},
+ {id:'yoga',b:'lgk',t:'Jóga a masáž',p:'Masážních salonů je podél Pantai Cenang spousta.',q:'massage Pantai Cenang Langkawi'},
  {id:'nye',b:'lgk',t:'Silvestr na Pantai Cenang',p:'Na pláži bývá živo a ohňostroj. Oficiální odpočet se minulý rok konal v Kuahu. Alkohol je na Langkawi bez daně, a tak levnější než jinde v Malajsii.',q:'Pantai Cenang Beach'},
  {id:'art',b:'pen',t:'Street art v George Townu',p:'Historické centrum je na seznamu UNESCO. Nejlepší pěšky ráno, začněte v Armenian Street.',q:'Armenian Street George Town Penang'},
  {id:'hill',b:'pen',t:'Penang Hill',p:'Zubačka na kopec s výhledem na celé město. Zpáteční lístek pro cizince asi 30 MYR.',q:'Penang Hill Lower Station'},
@@ -67,7 +73,7 @@ const TIPS=[
  {id:'gur',b:'pen',t:'Jídlo na Gurney Drive',p:'Večerní stánky. Zkuste char kway teow a penangskou laksu.',q:'Gurney Drive Hawker Centre'},
  {id:'tea',b:'road',t:'Čajové plantáže Cameron Highlands',p:'Zelené kopce a čajovna s výhledem. Otevírací dobu ověřte, některé čajovny mají jeden den v týdnu zavřeno.',q:'BOH Tea Centre Sungei Palas'},
  {id:'mossy',b:'road',t:'Mossy Forest',p:'Mlžný prales, jen s průvodcem. Podle průvodce z roku 2026 je dřevěný chodník od října 2025 kvůli sesuvu zavřený. Před cestou ověřte.',q:'Mossy Forest Cameron Highlands'},
- {id:'ipoh',b:'road',t:'Ipoh',p:'Staré koloniální město, jeskynní chrámy a bílá káva. Dobrá zastávka mezi horami a Kuala Lumpur.',q:'Concubine Lane Ipoh'},
+ {id:'ipoh',b:'road',t:'Ipoh',p:'Staré koloniální město a jeskynní chrámy. Na kafe: Ipoh je domovem bílé kávy, zkuste ji ve starých kavárnách v centru.',q:'Concubine Lane Ipoh'},
  {id:'gard',b:'sin',t:'Gardens by the Bay',p:'Obří svítící stromy, večer se světelnou show. Venkovní část je zdarma.',q:'Gardens by the Bay Supertree Grove',img:'singapur-stromy.jpg',alt:'Svítící umělé stromy v Gardens by the Bay v noci'},
  {id:'mar',b:'sin',t:'Večer u Marina Bay',p:'Procházka přes Helix Bridge kolem zálivu s výhledem na mrakodrapy.',q:'Helix Bridge Singapore',img:'singapur-marina.jpg',alt:'Noční Marina Bay s hotelem Marina Bay Sands'}
 ];
@@ -80,11 +86,13 @@ const TODO=[
   {id:'idp',t:'Mezinárodní řidičák na skútr',p:'Vydá ho obecní úřad obce s rozšířenou působností, před Vánoci mají otevřeno naposledy 23. 12. Zeptejte se, který typ platí v Malajsii a jestli vaše skupina stačí na skútr 125 ccm.'},
   {id:'vak',t:'Proplacení očkování',p:'Pojišťovny na část vakcín přispívají. Podle chatu dává VZP 1 000 Kč na břišní tyfus a 500 Kč na žloutenku.'}]},
  {t:'Domluvit společně',i:[
-  {id:'jih',t:'Trasa a spaní 4.–8. 1.',p:'Je sezona a ubytování pro šest lidí rychle mizí.'},
-  {id:'busy',t:'Doprava z Penangu',p:'Autobus do Cameron Highlands jezdí jen párkrát denně.'},
-  {id:'sin',t:'Kdo jede do Singapuru',p:'Potřebuje dopravu tam i zpátky do 8. 1. večer a kartu SG Arrival Card, zdarma nejdřív tři dny předem.',a:['SG Arrival Card','https://www.ica.gov.sg/enter-depart/arriving/overview/sg-arrival-card']}]},
+  {id:'mel',t:'Doprava 27. 12.',p:'Mešita Putra a Melaka v jednom dni. Pro šest lidí se vyplatí auto s řidičem.'},
+  {id:'jih',t:'Ubytování 4.–8. 1.',p:'Chybí Cameron Highlands (4. 1.), Kuala Lumpur (5. 1.) a Singapur (6. a 7. 1.).'},
+  {id:'busy',t:'Přejezdy 4. a 5. 1.',p:'Penang – Ipoh – Cameron Highlands – Kuala Lumpur. Autobusů do hor jezdí jen pár denně.'},
+  {id:'sin',t:'Lety do Singapuru a zpět',p:'Tam 6. 1., zpátky 8. 1. s rezervou před odletem domů. K tomu SG Arrival Card (zdarma, nejdřív tři dny předem) a nová MDAC na návrat do Malajsie.',a:['SG Arrival Card','https://www.ica.gov.sg/enter-depart/arriving/overview/sg-arrival-card']}]},
  {t:'Den před odletem',i:[
   {id:'chk',t:'Online check-in',p:'Stáhnout si palubní lístek do telefonu.'},
+  {id:'sim',t:'SIM karta nebo eSIM',p:'eSIM jde koupit už doma, fyzická SIM na letišti po příletu. Singapur si pohlídejte zvlášť.'},
   {id:'map',t:'Stáhnout offline mapy',p:'Kuala Lumpur, Langkawi a Penang v Google Mapách.'},
   {id:'grab',t:'Nainstalovat Grab',p:'Taxi a jídlo, v Malajsii i Singapuru.'},
   {id:'drozd',t:'Registrace v DROZD',p:'Ambasáda vás pak v nouzi najde.',a:['drozd.mzv.gov.cz','https://drozd.mzv.gov.cz']}]}
