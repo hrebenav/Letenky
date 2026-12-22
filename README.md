@@ -17,6 +17,8 @@
 > `TRAVELPAYOUTS_TOKEN` a `SERPAPI_KEY` v Settings → Secrets, plus účty
 > u Travelpayouts a SerpApi.
 
+> 🌴 **Web k samotné dovolené** je ve složce [`Malajsie2026/`](Malajsie2026/). Obsah se mění v `Malajsie2026/data.js`.
+
 Statická microsite, která si každý den sama stáhne ceny letenek pro pevně dané trasy
 a termíny, uloží je do repozitáře jako JSON a zobrazí v tabulce s grafem trendu.
 Žádný server, žádná databáze, žádné měsíční platby.

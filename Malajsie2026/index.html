@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Malajsie 2026</title>
+<meta name="description" content="Program, lety, ubytování a seznam věcí k zařízení na cestu po Malajsii, 25. 12. 2026 – 9. 1. 2027.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b5c6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="when">25. 12. 2026 – 9. 1. 2027</p>
+    <h1>Malajsie</h1>
+    <p class="route">Kuala Lumpur, Langkawi, Penang a zpátky na jih</p>
+  </div>
+</header>
+<main class="wrap">
+  <section id="plan" class="view">
+    <div id="now"></div>
+    <div class="cols">
+      <div class="mapcol"><div class="map"><svg id="map" viewBox="0 0 360 382" role="img" aria-label="Mapa trasy: Kuala Lumpur, Langkawi, Penang, dál zatím neurčená část na jih"></svg>
+        <p class="key"><span class="solid"></span>koupené lety <span class="dash"></span>zatím jen nápad</p></div></div>
+      <div id="days"></div>
+    </div>
+  </section>
+  <section id="spani" class="view" hidden>
+    <h2>Lety a spaní</h2>
+    <h3 class="sub">Lety</h3><div id="flights"></div>
+    <h3 class="sub">Ubytování</h3><div id="stays"></div>
+    <h3 class="sub">Kolik to zatím stojí</h3><div id="costs"></div>
+  </section>
+  <section id="tipy" class="view" hidden>
+    <h2>Co tam dělat</h2>
+    <p class="intro">Tip přidáte ke dni a objeví se v programu. Výběr se ukládá jen ve vašem telefonu.</p>
+    <div class="chips" id="places" role="group" aria-label="Místo"></div>
+    <div id="tips"></div>
+  </section>
+  <section id="zaridit" class="view" hidden>
+    <h2>Co zařídit</h2>
+    <p class="intro">Odškrtnuté se ukládá jen ve vašem telefonu, každý si tak vede svůj seznam.</p>
+    <div id="todo"></div>
+  </section>
+  <section id="info" class="view" hidden>
+    <h2>Praktické</h2>
+    <form class="conv" onsubmit="return false">
+      <label for="myr">Ringgity na koruny</label>
+      <div><input id="myr" type="text" inputmode="decimal" value="50" autocomplete="off"><span>MYR</span><output id="czk" for="myr"></output></div>
+      <p>Počítá s kurzem 5,35 Kč, který byl v listopadu na účtence za letenky.</p>
+    </form>
+    <div id="facts"></div>
+  </section>
+</main>
+<nav class="tabs" aria-label="Části webu">
+  <a href="#plan"><svg viewBox="0 0 24 24"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/></svg>Program</a>
+  <a href="#spani"><svg viewBox="0 0 24 24"><path d="M3 19v-13M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-8v6M6.5 12.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/></svg>Lety, spaní</a>
+  <a href="#tipy"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5"/></svg>Tipy</a>
+  <a href="#zaridit"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 3-4M4 16l2 2 3-4M12 7h8M12 17h8"/></svg>Zařídit<b id="left"></b></a>
+  <a href="#info"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 11v5M12 7.800v.2"/></svg>Info</a>
+</nav>
+<noscript><p class="wrap">Stránka potřebuje zapnutý JavaScript.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
